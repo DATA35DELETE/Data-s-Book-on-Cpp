@@ -695,7 +695,7 @@
   - **Unity ile Karşılaştırma**: Tablo Halinde.
   - **Lisanslama**: Ücretsiz Kullanım. Royalty Modeli.
 - **UE5 Kurulumu**:
-  - **Epic Games Launcher**: Tanım. Kurulum Adımları.
+  - **Epic Games Launcher **: Tanım. Kurulum Adımları.
   - **Engine Versiyonu Seçimi**: Tanım. LTS Kavramı.
   - **Visual Studio Entegrasyonu**: Hangi Bileşenler Kurulmalı? Örnek.
   - **Proje Oluşturma**: Template Seçimi. C++ vs Blueprint. Örnek.

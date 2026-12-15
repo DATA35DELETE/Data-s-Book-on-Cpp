@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data's Book on Cpp</title>
+
+    <link rel="icon" type="image/x-icon" href="../Sources/favicon.png">
+
+    <script src="../Sources/JS/setBackgroundMedia.js"></script>
+
+    <link rel="stylesheet" href="../Sources/JS/hljs/atom-one-dark-reasonable.css">
+    <script src="../Sources/JS/hljs/highlight.min.js"></script>
+    <script>
+        window.onload = function() {
+            hljs.highlightAll();
+        };
+    </script>
+
+    <link rel="stylesheet" href="../Sources/CSS/main.css">
+    
+    <meta name="description" content="C++ programlama diliyle ilgili tüm konuları kapsayan, başlangıç seviyesinden profesyonel seviyeye kadar, Qt6’dan Unreal Engine’e kadar uzanan kapsamlı bir dokümantasyon">
+    <meta name="keywords" content="C++, Cpp, Qt, Unreal Engine, Document, Doc, Education, Edu, Dev, Development">
+    <meta name="author" content="Data Delete - Muhammet Enes Karaboğa">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Data's Book on Cpp">
+    <meta name="twitter:description" content="C++ programlama diliyle ilgili tüm konuları kapsayan, başlangıç seviyesinden profesyonel seviyeye kadar, Qt6’dan Unreal Engine’e kadar uzanan kapsamlı bir dokümantasyon">
+    <meta name="twitter:image" content="../../Media/image/depressiveData.png">
+</head>
+<body>
+    <h1>Giriş</h1>
+
+    <div style="height: 100px;"></div>
+    
+    <div id="mainDiv">
+        <h2>Unreal Engine Nedir?</h2>
+        <pre id="preh2">Unreaşl Engine, bir oyun motorudur. Yani yapımı gibi işlemler bu sistemde yapılır. Peki nasıl? Nasıl C++ ile bağlantısı olabilir? Yakından inceleyelim.</pre>
+
+        <pre id="preh2">Unreal Engine, aslında bir kütüphane silsilesi denilebilir. Oyun yaparken normal şartlarda Vulkan veya OpenGL gibi büyük ve ciddi kütüphaneleri öğrenmemiz, kodlarımızı onlara göre yazmamız ve matematiğini çözmemiz gerekir. Matematikden kastığım ise bildiğiniz formüller! Evet okulda gördüğümüz çoğu algoritmalar, koordinat sistemleri veya geometri gibi ders konuları bilgisayar dünyasında bu şekilde kullanılır. Çünkü bir iki boyutlu ortamda üç boyutlu işler için kesinlikle matematiğe ihtiyacımız var. Örnek bir OpenGL formulü aşağıda verilmiştir;</pre>
+
+        <pre id="codeh2"><span>formul.txt</span><code class="language-math">R = I*cosθ + (1-cosθ) u u^T + [u]_x sinθ</code></pre>
+
+        <pre id="preh2">Bu formül rastgele dönüş formülüdür. İşte bu gibi işin ağır kısımlarını kendimiz yapmak yerine bir araca yani Unreal Engine'e bırakırız. Unreal Engine'nın yaptığı işte zaten budur. Bu karmaşık işleri alıp basit arayüzlere(pekte basit olmayan) ve kod kütüphanelerine dönüştürerek bizlere kolaylık sağlamaktır.</pre>
+
+        <h3>Kullanım Alanları</h3>
+        <pre id="preh3">Unreal Engine'nın bir çok kullanım alanı vardır. Bunlardan bazıları aşağıda verilmiştir;</pre>
+
+        <ul>
+            <li>Deney Düzenekleri</li>
+            <li>Oyun Yapımı</li>
+            <li>Filmografi ve Fotoğraflar</li>
+            <li>AR ve VR</li>
+        </ul>
+
+        <pre id="preh3">Gibi alanları vardır. Peki neden bu kadar geniş bir kullanım alanı var? Cevap gerçekliği simüle etmesinde gelir. Çünkü Unreal Engine içerisinde barındırdığı bir çok özelliği ile gerçekle pek ayırt edilemeyen mekanikleri rahatlıkla eklenebilir hale getirmiştir. İşte bunun gücü C++ gelmektedir.</pre>
+
+        <pre id="preh3">C++ hem hız hemde performans konusunda oldukça başarılı bir dildir. Zaten bunu bir çok kez konuştuk. Unreal Engine'nin C++ kullanmasının sebebide budur. Yoksa Unreal Engine Java'da kullanabilirdi veya Python. Ama C++ hem hızlı hem performanslı hemde nesne yönelimli programlamayı destekler. Bu da onu diğerlerinden ayıran bir özelliktir. Bu sebeble Unreal Engine'nde C++'sı sıklıkla kullanıcağız.</pre>
+
+        <h3>Kısa Tarihçesi</h3>
+        <pre id="preh3">Unreal Engine 1, 1998'de yayımlanmış ilk sürümdür. Bahsettiğim o Vulkan ve OpenGL formüllerden kurtulmak için tasarlanmıştır. İlk çıktığında; Çarpışma algılama, yapay zeka, görüş kabiliyeti, ağ işlemleri, vb. bir çok özellik ile çıkmıştır.</pre>
+
+        <pre id="preh3">Unreal Engine 2, 2002'de piyasa çıkmıştır. Bu sürümde fizik iyileştirilmeleri ve bir önceki sürümlerin hataları giderilmiştir.</pre>
+
+        <pre id="preh3">Unreal Engine 3, 2006'da piyasa sürülmüştür. Bu sürüm bir çok platformundan desteği gelmiştir. Ayrıca yüksek grafik ve animasyon sistemi gibi özelliklerde eklenmiştir.</pre>
+
+        <pre id="preh3">Unreal Engine 4, 2012 yılında çıkmıştır. Bu sürüm tamamiyle C++ ile yazılmıştır(Diğer sürümlerde Assembly ve UnrealScript de kullanılmıştır). Eklenen diğer özelliklerinde kalitesi ve hataları giderilmiştir. Ayrıca Blueprint adlı bir görsel programlama aracıda eklenmiştir.</pre>
+
+        <pre id="preh3">Unreal Engine 5, 2022 yılında çıkmıştır. Bu sürümle beraber sevdiğimiz ve bildiğimiz haline gelmiştir. Bu gün oyunları "oyun" yapan bir çok özelliğin geldiği sürümdür. Gerçekçi karakter tasarımından, gerçekçi ışık sistemlerine kadar bir çok özelliği bünyesine katan bir sürümdür.</pre>
+
+        <h3>Unity ile Karşılaştırma</h3>
+        <pre id="preh3">Unity bir diğer oyun motodur. Unity Software tarafından geliştirilmiştir. Her iki motor her ne kadar oyun yapımında kullanılsada aralarında ciddi farklar bulunmaktadır.</pre>
+
+        <table id="tableh3">
+            <thead>
+                <tr>
+                    <th>Özellik</th>
+                    <th>Unity</th>
+                    <th>Unreal Engine</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Açık Kaynaklık</td>
+                    <td>Hayır</td>
+                    <td>Evet</td>
+                </tr>
+                <tr>
+                    <td>Hedef Kitle</td>
+                    <td>Daha küçük ve Indie oyun türleri</td>
+                    <td>Daha büyük ve kapsamlı oyunlar için</td>
+                </tr>
+                <tr>
+                    <td>Dil</td>
+                    <td>C#, Prefab, Both</td>
+                    <td>C++, Blueprint</td>
+                </tr>
+                <tr>
+                    <td>Performans</td>
+                    <td>En güçlü bilgisayarlarda bile küçük oyunlar kasabilir</td>
+                    <td>Her sistemde optimize çalışabilir</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Lisans</h3>
+        <pre id="preh3">Her durumda ve her uygulamada olduğu gibi Unreal Engine'de de lisans vardır. Ama diğerleri kadar mantıksız değildir.</pre>
+
+        <pre id="preh3">Olay şu; Unreal Engine ile oyun yapmak, yayımlamak ve para kazanmak herhangi bir ücret durumu gerektirmez. Ancak o oyun ile kazanılan para bir milyon doları geçer ise lisans satın alınıp üstüne Epic Games şirketine kazancın %15'şini vermeniz gerekir. Buı aslında çok mantıklı. Çünkü şirket sizlere; "Sen geliş, yeterince gelişince para ver" demektedir. Bu sebeble çoğu oyun Unreal Engine ile geliştirilir.</pre>
+
+        <h2>Unreal Engine Kurulumu</h2>
+        <pre id="preh2">Konuştuk konuştuk şimdi kurulum vakti!</pre>
+
+        <h3>Epic Games Launcher Üzerinden Kurulum</h3>
+        <pre id="preh3">Unreal Engine'nin sahibi Epic Games olduğundan dolayı direkt olarak Launcher üzerinden indirilebilir haldedir. "Unreal Engine" sekmesine gidin ve sürüm seçin yükleyin.</pre>
+
+        <pre id="preh3">Sürüm seçme konusunda LTS kavramına dikkat edin. Ben bu dökümantasyunu 2026 biterken yazıyorum ama siz bunu 2043'de okuyorsunuz ve o zamanlar bilgisayar ve "kodlama" gibi bir kavram halen hayatta ise LTS sürümü tercih edin. LTS ise en güncel destek verilen sürüm demektir.</pre>
+
+        <h3>Visual Studio Entegrasyonları</h3>
+        <pre id="preh3">Unrean Engine indikten sonra Visual Studio'da kurmamız gereken bazı bileşenler vardır. Bu bileşenlerden ".NET ile Masaüstü Geliştirme" ve "C++ ile Oyun Geliştirme" ikisini yükliyelim.</pre>
+
+        <h3>Linux İçin Kurulum</h3>
+        <pre id="preh3">Linux için ayrı bir parantez açmak isterim. Çünkü Linux'da Windows gibi bir kurulum söz konusu değildir. Bir kere Visual Studio bulunmamaktadır.</pre>
+
+        <pre id="preh3">İlk olarak Linux sürümünü sıkıştırılmış dosya olarak indirelim. Bunun için <a href="https://www.unrealengine.com/download">Unreal Engine'nin sitesine</a> gidelim. O kısımda "Linux" adlı bir bölme var. O bölmenin altında "Download instructions" adlı bir link var. Ona tıklayalım. Tıkladığımızda bizden hesap isteyebilir. Hesabınız var ise giriş, yok ise kaydolalım. Ardından sözleşlemeyi kabul edelim. Bu sözleşme bahsi geçen bir milyon dolar meselesidir. Ardılı gelen kısımda sadece Unreal Engine Linux ve sürüm bilgisini içeren ".zip" dosyasını indirelim.</pre>
+
+        <pre id="preh3">Kırk gigabaytlık dosya indikten sonra ayıklayalım. Bu ayıklama sırasında Linux sistemimize .NET yüklememiz gerekir. Yoksa Unreal Engine ile proje oluşturamayız. Bunun için bir uç birim açalım ve şu komutu girelim;</pre>
+
+        <pre id="codeh3"><span>dotNetInstallDebain.sh</span><code class="language-sh">wget https://packages.microsoft.com/config/debian/13/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+sudo dpkg -i packages-microsoft-prod.deb
+rm packages-microsoft-prod.deb
+
+# Ardından
+
+sudo apt-get update && \
+  sudo apt-get install -y dotnet-sdk-10.0
+
+# Son olarak
+
+sudo apt-get install -y dotnet-runtime-10.0</code></pre>
+
+        <pre id="preh3">Ben kurumlumu Debain ve Debain tabanlı Linux dağıtımları için verdim. Diğer dağıtımlarda .NET kurulumu için <a href="https://learn.microsoft.com/tr-tr/dotnet/core/install/linux">ayrıca bkz</a>.</pre>
+
+        <h2>Proje Oluşturma</h2>
+        <pre id="preh2">İlk Projemizi oluşturmak için ilk olarak Unreal Engine'nı açmamız gerekir. Windows'da Epic Games Launcher üzerinden açabilirsiniz. Linux'da ise o ayrıştırılmış klasörün içerisinde "Engine/Binaries/Linux yolundaki "UnrealEditor-Cmd" adlı dosyayı çalıştırsınlar.</pre>
+
+        <pre id="preh2">Yükleme ardından gelen ekran bizim proje yönetimi ekranımızdır. Bu kısımda proje oluşturup, daha sonra devam edebiliriz. İlk projemiz dolayısıyla ilk oynumuz için bu ekrandaki "GAMES" kısmına tıklayalım. Ardından "Blank" yani "Boş" seçeneğini seçelim. Sonra sağ menüde proje ismimize "ilkProje" koyalım. Daha sonra "Blueprint/C++" kısmında "C++" kısmına tıklayalım. Son olarak "Oluştur" butonuna tıklayarak projemizi oluşturalım.</pre>
+
+        <pre id="preh2">Tebrikler! İlk Unreal Engine projemizi oluşturmuş olduk.</pre>
+
+        <h2>Arayüz</h2>
+        <pre id="preh2">İlk açılış heyecanlandırabilir ama panellerin ne anlama geldiğini anlamadan bu heyecan sönebilir. İşte bu sebeble panelleri tanıyalım;</pre>
+
+        <h3>Viewport</h3>
+        <pre id="preh3">Viewport veya görüş kısmı, oyun yapılırken ki o anın düzenlememizi ve izlememiz sağlayan kısımdır. Genelde ekranın tam ortasındandır. Bu kısım bizim gözümüz olucaktır.</pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/44 Unreal Engine Giriş/1.png" alt="44.1" width="100%">
+        </div>
+
+        <h3>Content Browser</h3>
+        <pre id="preh3">Content Browser veya içerik yöneticisi, bu kısımda oynumuzun dosyalarını ve kaynaklarını yönetiriz. Bir nevi elimiz, kolumuzdur.</pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/44 Unreal Engine Giriş/2.png" alt="44.2" width="100%">
+        </div>
+
+        <h3>Outliner</h3>
+        <pre id="preh3">Outliner, oyundaki bileşenlerin hireyaşisini gösterir. Böylelikle kim kimin çocuğu veya ebeveyni görebiliriz.</pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/44 Unreal Engine Giriş/3.png" alt="44.3" width="100%">
+        </div>
+
+        <h3>Details Panel</h3>
+        <pre id="preh3">Details Panel veya ayrıntılar, bileşenlerin özelliklerini ayrıntılı bir şekilde görmemizi veya düzenlememizi sağlar. Böylelikle istediğimiz gibi bileşenlerle oynayabiliriz.</pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/44 Unreal Engine Giriş/4.png" alt="44.4" width="100%">
+        </div>
+
+        <h3>Toolbar</h3>
+        <pre id="preh3">Toolbar, görüş kısmının hemen üstünde yer alan, oyun ile ilgili hızlı erişimler sağlar. Örnek olarak o kısımdaki yeşil üçgene basarsanız oyun içerisinde oynayabilir hale gelebilirsiniz.</pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/44 Unreal Engine Giriş/5.png" alt="44.5" width="100%">
+        </div>
+
+        <h2>Unreal Engine'nin Proje Yapısı</h2>
+        <pre id="preh2">Arayüzün olduğu kadar da proje klasörününde yapısı önemlidir. İlk açılışta arka planda Visual Studio Code'da projenin klasöründe açılır. Visual Studio Code ise Unreal Engine'de C++ kodları yazmamızı sağlar. Çünkü Unreal Engine'nin içerisinde bir metin editörü yer almaz.</pre>
+
+        <pre id="preh2">Bunun üzerine proje yapısını tanıyalım;</pre>
+
+        <h3>Klasör Yapısı</h3>
+        <pre id="preh3">Projedeki klasörler ve bu klasörlerin işlevleri verilmiştir;</pre>
+
+        <ul>
+            <li><code>Source/</code> klasörü, projenin tüm kaynak kodları bu klasördedir.</li>
+            <li><code>Content/</code> klasörü, oynun içerisinde kaynakların depolandığı klasördür.</li>
+            <li><code>Config/</code> klasörü, oynun ve motorun ayarlar dosyalarını içeren klasördür.</li>
+            <li><code>Binaries/</code> klasörü, oynun derlenmiş ve çalıştırılabilir dosyaları bu kısımdadır. Aslında oyun motor içinde oynandığında bu klasördeki oyun oynanmaktadır.</li>
+        </ul>
+
+        <h3>.uproject Dosyası</h3>
+        <pre id="preh3">.project dosyası, projenin genel bilgilerini içeren bir Json dosyasıdır. İçerisinde oyun sürümlerinden eklenti durumlarına kadar bir çok bilgiyi tutar.</pre>
+
+        <h3>Build.cs</h3>
+        <pre id="preh3">Unreal Engine'nin projeyi nasıl derliyeceğini CSharp olarak anlatan kod dosyasıdır.</pre>
+
+        <h3>Target.cs</h3>
+        <pre id="preh3">Unreal Engine'nin projeyi derlerken hangi hedefe veya mimariye göre derliyeceğini CSharp olarak anlatan kod dosyasıdır.</pre>
+
+        <h2>Kaynakça</h2>
+        <ul>
+            <li><a href="https://www.quora.com/What-is-a-rotation-matrix-in-OpenGL">https://www.quora.com/What-is-a-rotation-matrix-in-OpenGL</a></li>
+            <li><a href="https://navrasproversite.com.tr/unreal-engine-kullanim-alanlari-nelerdir/">https://navrasproversite.com.tr/unreal-engine-kullanim-alanlari-nelerdir/</a></li>
+            <li><a href="https://tr.wikipedia.org/wiki/Unreal_Engine">https://tr.wikipedia.org/wiki/Unreal_Engine</a></li>
+            <li><a href="https://blog.udemy.com/unity-vs-unreal-which-game-engine-is-best-for-you/">https://blog.udemy.com/unity-vs-unreal-which-game-engine-is-best-for-you/</a></li>
+            <li><a href="https://www.technopat.net/sosyal/konu/unreal-engine-lisans-sozlesmesi.3672889/">https://www.technopat.net/sosyal/konu/unreal-engine-lisans-sozlesmesi.3672889/</a></li>
+            <li><a href="https://learn.microsoft.com/tr-tr/visualstudio/install/modify-visual-studio?view=visualstudio">https://learn.microsoft.com/tr-tr/visualstudio/install/modify-visual-studio?view=visualstudio</a></li>
+            <li><a href="https://www.unrealengine.com/download">https://www.unrealengine.com/download</a></li>
+            <li><a href="https://learn.microsoft.com/tr-tr/dotnet/core/install/linux-debian?tabs=dotnet10">https://learn.microsoft.com/tr-tr/dotnet/core/install/linux-debian?tabs=dotnet10</a></li>
+        </ul>
+    </div>
+
+    <div style="height: 100px;"></div>
+
+    <footer style="position: fixed; left: 0; bottom: 0; width: 100%; background: transparent; text-align: center; padding: 10px 0; z-index: 100;">
+        <div>
+            <a href="./43 Qt Test Sistemi.html" style="margin-right: 20px; cursor:pointer;">
+                &larr; Önceki
+            </a>
+            <a href="" style="cursor:pointer;">
+                Sonraki &rarr;
+            </a>
+        </div>
+        <div>
+            <p>&copy; 2026 Data's Book</p>
+        </div>
+
+        <div style="position: absolute; right: 20px; bottom: 20px;">
+            <a href="./1 Cpp İçindekiler.html" style="text-decoration: none;">
+                İçindekiler
+            </a>
+        </div>
+    </footer>
+</body>
+</html>
+
+<!-- Muhammet Enes nam-ı diğer Data Delete tarafından sevgi ile yapıldı <3 -->
