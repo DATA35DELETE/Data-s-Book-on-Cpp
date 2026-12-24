@@ -690,242 +690,294 @@
 ## Unreal Engine
 
 ### Unreal Engine : Giriş
-- **Unreal Engine Nedir?**: Tanım. Kullanım Alanları. Neden UE?
-  - **Kısa Tarihçesi**: UE1'den UE5'e. Önemli Dönüm Noktaları.
-  - **Unity ile Karşılaştırma**: Tablo Halinde.
-  - **Lisanslama**: Ücretsiz Kullanım. Royalty Modeli.
-- **UE5 Kurulumu**:
-  - **Epic Games Launcher **: Tanım. Kurulum Adımları.
-  - **Engine Versiyonu Seçimi**: Tanım. LTS Kavramı.
-  - **Visual Studio Entegrasyonu**: Hangi Bileşenler Kurulmalı? Örnek.
-  - **Proje Oluşturma**: Template Seçimi. C++ vs Blueprint. Örnek.
-- **Editor Arayüzü**:
-  - **Viewport**: Tanım. Kamera Kontrolü. Örnek.
-  - **Content Browser**: Tanım. Asset Yönetimi. Örnek.
-  - **Outliner**: Tanım. Sahne Hiyerarşisi. Örnek.
-  - **Details Panel**: Tanım. Özellik Düzenleme. Örnek.
-  - **Toolbar ve Play Modu**: Tanım. PIE (Play In Editor). Örnek.
-- **UE Proje Yapısı**:
-  - **Klasör Yapısı**: `Source/`. `Content/`. `Config/`. `Binaries/`. Tanım.
-  - **.uproject Dosyası**: Tanım. İçeriği. Örnek.
-  - **Build.cs Dosyası**: Tanım. Modül Tanımı. Örnek.
-  - **Target.cs Dosyası**: Tanım. Derleme Hedefi. Örnek.
+
+* **Unreal Engine Nedir?**: Tanım. Kullanım Alanları (Oyun, Mimari Görselleştirme, Sanal Prodüksiyon/VP, Simülasyon). Neden UE? (Görsel kalite, Blueprint ile hızlı prototipleme, hazır oyun çatısı).
+* **Kısa Tarihçesi**: UE1'den UE5'e. Önemli Dönüm Noktaları (UE4 Blueprint & PBR, UE5 Nanite, Lumen, World Partition).
+* **Unity ile Karşılaştırma**: Tablo Halinde (Görsel Kalite, Blueprint vs C# İş Akışı, Lisans, Lisans Maliyeti, Mobil/2D/3D Uygunluğu).
+* **Lisanslama**: Ücretsiz Kullanım. Royalty Modeli (Güncel şartlar ve istisnalar). Oyun geliri eşikleri ve ticari yayın kuralları.
+* **UE5 Kurulumu**:
+* **Epic Games Launcher**: Tanım. Kurulum Adımları. Cache/Vault yönetimi.
+* **Engine Versiyonu Seçimi**: Tanım. LTS Kavramı. Güncel sürüm vs kararlı sürüm seçimi.
+* **Visual Studio Entegrasyonu**: Hangi Bileşenler Kurulmalı? (C++ Blueprint hibrit projelerde motor/plugin derleme için). Rider/VS Code alternatifleri. Örnek.
+* **Proje Oluşturma**: Template Seçimi (Third Person, First Person, Top Down, Blank). Blueprint vs C++ (Ne zaman sadece Blueprint, ne zaman hibrit?). Örnek.
+* **Editor Arayüzü**:
+* **Viewport**: Tanım. Kamera Kontrolü (WASD + Sağ Tık, F ile odaklanma, Snap ayarları). Lit/Unlit/Wireframe/Collision modları. Örnek.
+* **Content Browser**: Tanım. Asset Yönetimi. Klasör standartları (`_Game`, `Blueprints`, `Meshes`, `Materials`). Filter ve Collection kullanımı. Örnek.
+* **Outliner**: Tanım. Sahne Hiyerarşisi. Folder/Actor gruplama, Attachment, Layer yönetimi. Örnek.
+* **Details Panel**: Tanım. Özellik Düzenleme. Transform, Mobility, Override işaretleme, Expose on Spawn. Örnek.
+* **Toolbar ve Play Modu**: Tanım. PIE (Play In Editor), Simulate, Standalone, Multiplayer pencere ayarları. Örnek.
+* **UE Proje Yapısı**:
+* **Klasör Yapısı**: `Content/` (Blueprint ve asset merkezi), `Config/` (`.ini` ayarları), `Saved/` (Log, Backup, Config çıktıları), `Source/` (C++ eklendiğinde), `Binaries/`. Tanım.
+* **.uproject Dosyası**: Tanım. İçeriği (EngineAssociation, Modules, Plugins). Örnek.
+* **Build.cs Dosyası** *(C++ / Hibrit)*: Tanım. Modül Tanımı. Örnek.
+* **Target.cs Dosyası** *(C++ / Hibrit)*: Tanım. Derleme Hedefi. Örnek.
+
+
 
 ---
 
-### Unreal Engine : UE C++ Temelleri
-- **UE C++ Nedir?**: Tanım. Standart C++ ile Farkı. UE Makroları.
-- **UCLASS Makrosu**: Tanım. Blueprint'e Açma. Örnek.
-- **UPROPERTY Makrosu**: Tanım. Bellek Yönetimi. Editor'a Açma. Örnek.
-  - **Specifier'lar**: `EditAnywhere`, `BlueprintReadWrite`, `VisibleAnywhere`, `Category`. Tablo Halinde.
-- **UFUNCTION Makrosu**: Tanım. Blueprint'e Açma. Örnek.
-  - **Specifier'lar**: `BlueprintCallable`, `BlueprintPure`, `CallInEditor`. Tablo Halinde.
-- **USTRUCT Makrosu**: Tanım. Örnek.
-- **UENUM Makrosu**: Tanım. Örnek.
-- **Unreal Build Tool (UBT)**: Tanım. Derleme Süreci. Hot Reload. Örnek.
-- **Unreal Header Tool (UHT)**: Tanım. Kod Üretimi. `generated.h`. Örnek.
-- **UE Temel Tipleri**: `int32`, `float`, `FString`, `FName`, `FText`, `bool`. Tablo Halinde.
-- **FString, FName, FText**: Tanım. Farkları. Dönüşümler. Örnek.
-- **TArray, TMap, TSet**: Tanım. STL ile Karşılaştırma. Örnek.
-  > Metodları
+### Unreal Engine : Blueprint Temelleri ve Görsel Programlama
+
+* **Blueprint Nedir?**: Tanım. Event-Driven (Olay Güdümlü) Mantık. C++ ile İlişkisi.
+* **Blueprint Türleri**: Actor BP, Pawn/Character BP, GameMode BP, Widget BP, Anim BP, Macro Library, Function Library, Interface.
+* **Node, Pin ve Veri Tipleri**: Execution Pin (Beyaz) vs Data Pin. Boolean, Integer, Float, Vector, Rotator, Transform, Object Reference, Class Reference.
+* **Akış Kontrolü (Flow Control)**: Branch, Sequence, FlipFlop, Gate, DoOnce, ForEachLoop, Delay, Retriggerable Delay.
+* **Değişkenler ve Erişim**: Instance Editable (Eye icon), Expose on Spawn, Private, Default Value, Tooltip.
+* **Fonksiyonlar, Makrolar ve Pure Node'lar**: Farkları. Local variable kullanımı. Return Node. Ne zaman hangisi?
+* **İletişim Desenleri (Blueprint Communication)**:
+* **Direct Reference**: Hızlı ama sıkı bağlı (tight coupling) erişim.
+* **Casting**: Tip kontrolü ve güvenli erişim. (Neden aşırı Cast performansı/bağımlılığı etkiler?)
+* **Blueprint Interface (BPI)**: Ortak sözleşme ile hasar verme, etkileşim (Interact) sistemleri. Örnek.
+* **Event Dispatcher (Delegate)**: Olay yayınlama/dinleme (UI güncelleme, görev tamamlama, kapı açma). Örnek.
+* **Construction Script**: Editörde yerleştirme anında çalışan mantık (örneğin dizi halinde duvar/lamba dizme, rastgele varyasyon).
+* **Debugging ve Hata Ayıklama**: Print String, Breakpoint, Watch Value, Blueprint Debugger, Output Log, Message Log.
+
+---
+
+### Unreal Engine : UE C++ Temelleri *(Blueprint Hibrit Yaklaşımı)*
+
+* **UE C++ Nedir?**: Tanım. Standart C++ ile Farkı. UE Makroları. Blueprint'e temel sınıf (Base Class) yazma mantığı.
+* **UCLASS Makrosu**: Tanım. Blueprint'e Açma (`Blueprintable`, `BlueprintType`). Örnek.
+* **UPROPERTY Makrosu**: Tanım. Bellek Yönetimi (GC/UObject). Editor'a Açma. Örnek.
+* **Specifier'lar**: `EditAnywhere`, `EditDefaultsOnly`, `BlueprintReadWrite`, `BlueprintReadOnly`, `VisibleAnywhere`, `Category`, `meta=(ExposeOnSpawn=true)`. Tablo Halinde.
+* **UFUNCTION Makrosu**: Tanım. Blueprint'e Açma. Örnek.
+* **Specifier'lar**: `BlueprintCallable`, `BlueprintPure`, `BlueprintImplementableEvent`, `BlueprintNativeEvent`, `CallInEditor`. Tablo Halinde.
+* **USTRUCT Makrosu**: Tanım. Blueprint'te veri paketi (Item Data, Stats) oluşturma. Örnek.
+* **UENUM Makrosu**: Tanım. Blueprint'te durum/kategori seçimi (WeaponType, GameState). Örnek.
+* **Gameplay Tags *(Ek Bilgi)***: `FGameplayTag`. Etiket tabanlı yetenek, hasar ve durum kontrolü. Örnek.
+* **Unreal Build Tool (UBT)**: Tanım. Derleme Süreci. Live Coding / Hot Reload. Örnek.
+* **Unreal Header Tool (UHT)**: Tanım. Kod Üretimi. `generated.h`. Örnek.
+* **UE Temel Tipleri**: `int32`, `float`, `FString`, `FName`, `FText`, `bool`. Tablo Halinde.
+* **FString, FName, FText**: Tanım. Farkları. Dönüşümler. Örnek.
+* **TArray, TMap, TSet**: Tanım. STL ile Karşılaştırma. Örnek.
+> Metodları (`Add`, `AddUnique`, `Find`, `Contains`, `Num`, `Remove`)
+
+
 
 ---
 
 ### Unreal Engine : Actor ve Component Sistemi
-- **Actor Nedir?**: Tanım. Sahneye Ekleme. Yaşam Döngüsü. Örnek.
-  - **BeginPlay()**: Tanım. Örnek.
-  - **Tick()**: Tanım. `DeltaTime`. Örnek.
-  - **EndPlay()**: Tanım. Örnek.
-- **Component Nedir?**: Tanım. Actor ile İlişkisi. Kullanım Senaryoları.
-  - **USceneComponent**: Tanım. Transform. Root Component. Örnek.
-  - **UStaticMeshComponent**: Tanım. 3D Mesh Ekleme. Örnek.
-  - **USkeletalMeshComponent**: Tanım. Animasyonlu Mesh. Örnek.
-  - **UCameraComponent**: Tanım. Kamera Ekleme. Örnek.
-  - **UAudioComponent**: Tanım. Ses Ekleme. Örnek.
-  - **UPointLightComponent**: Tanım. Işık Ekleme. Örnek.
-- **Component Oluşturma**: `CreateDefaultSubobject()`. `SetupAttachment()`. Örnek.
-- **Actor Spawn ve Destroy**: `SpawnActor()`. `Destroy()`. Örnek.
-- **Actor Bulma**: `FindActor`. `GetAllActorsOfClass`. Örnek.
-- **Özel Actor Sınıfı Yazma**: Adım Adım. Örnek.
+
+* **Actor Nedir?**: Tanım. Sahneye Ekleme. Yaşam Döngüsü. Örnek (Kapı, Pickup, Patlayıcı Varil).
+* **BeginPlay() / Event BeginPlay**: Tanım. Başlangıç kurulumları. Örnek.
+* **Tick() / Event Tick**: Tanım. `DeltaTime`. Sürekli hareket/takip (mümkünse Timer/Timeline ile kaçınma). Örnek.
+* **EndPlay() / Event EndPlay**: Tanım. Temizlik, timer iptali, kayıt. Örnek.
+* **Component Nedir?**: Tanım. Actor ile İlişkisi. Kullanım Senaryoları. Actor Component vs Scene Component.
+* **USceneComponent**: Tanım. Transform. Root Component. Örnek.
+* **UStaticMeshComponent**: Tanım. 3D Mesh Ekleme. Örnek.
+* **USkeletalMeshComponent**: Tanım. Animasyonlu Mesh. Örnek.
+* **UCameraComponent**: Tanım. Kamera Ekleme. Örnek.
+* **UAudioComponent**: Tanım. Ses Ekleme. Örnek.
+* **UPointLightComponent**: Tanım. Işık Ekleme. Örnek.
+* **Component Oluşturma**: Blueprint'te Add Component ve Inheritance hiyerarşisi. C++'ta `CreateDefaultSubobject()`. `SetupAttachment()`. Örnek.
+* **Actor Spawn ve Destroy**: `SpawnActor` / `SpawnActor from Class`. `DestroyActor` / `Destroy()`. Spawn Transform ve Collision Handling. Örnek.
+* **Actor Bulma**: `Get Actor of Class`, `Get All Actors of Class`, `FindActor`. Performans notları. Örnek.
+* **Özel Actor Sınıfı Yazma**: Adım Adım (Etkileşimli Sandık/Checkpoint BP + opsiyonel C++ Base). Örnek.
 
 ---
 
 ### Unreal Engine : Pawn, Character ve Controller
-- **Pawn Nedir?**: Tanım. Actor ile Farkı. Kontrol Edilebilir Nesne. Örnek.
-- **Character Nedir?**: Tanım. Pawn ile Farkı. Hazır Hareket Sistemi. Örnek.
-  - **UCharacterMovementComponent**: Tanım. Hız. Yerçekimi. Zıplama. Örnek.
-  - **UCapsuleComponent**: Tanım. Çarpışma Kapsülü. Örnek.
-- **PlayerController**: Tanım. Input Yönetimi. Pawn ile İlişkisi. Örnek.
-- **AIController**: Tanım. AI Yönetimi. Örnek.
-- **GameMode ve GameState**: Tanım. Oyun Kuralları. Örnek.
-- **PlayerState**: Tanım. Oyuncu Verisi. Örnek.
-- **Possession**: `Possess()`. `UnPossess()`. Tanım. Örnek.
+
+* **Pawn Nedir?**: Tanım. Actor ile Farkı. Kontrol Edilebilir Nesne (Drone, Araç, Kamera). Örnek.
+* **Character Nedir?**: Tanım. Pawn ile Farkı. Hazır Hareket Sistemi. Örnek.
+* **UCharacterMovementComponent**: Tanım. Hız, Yerçekimi, Zıplama, Crouch, WalkSpeed. Örnek.
+* **UCapsuleComponent**: Tanım. Çarpışma Kapsülü. Örnek.
+* **PlayerController**: Tanım. Input Yönetimi. Pawn ile İlişkisi. Kamera/HUD/Pause menü koordinasyonu. Örnek.
+* **AIController**: Tanım. AI Yönetimi. Örnek.
+* **GameMode ve GameState**: Tanım. Oyun Kuralları (Spawn, Skor, Win/Lose). Örnek.
+* **PlayerState**: Tanım. Oyuncu Verisi (İsim, Skor, Ölüm Sayısı). Örnek.
+* **Possession**: `Possess()`. `UnPossess()`. Tanım. Araç binme/inme veya karakter değiştirme. Örnek.
 
 ---
 
 ### Unreal Engine : Input Yönetimi
-- **Input Sistemi**: Tanım. Legacy vs Enhanced Input. Karşılaştırma.
-- **Enhanced Input (UE5)**:
-  - **Input Action**: Tanım. Asset Oluşturma. Örnek.
-  - **Input Mapping Context**: Tanım. Tuş Ataması. Örnek.
-  - **BindAction()**: Tanım. ETriggerEvent. Örnek.
-  - **AddMappingContext()**: Tanım. Örnek.
-- **Legacy Input** *(Ek Bilgi)*:
-  - **Axis Mapping**: Tanım. Örnek.
-  - **Action Mapping**: Tanım. Örnek.
-  - **BindAxis() ve BindAction()**: Tanım. Örnek.
-- **Mouse Input**: `GetMousePosition`. `SetShowMouseCursor`. Örnek.
-- **Gamepad Desteği**: Tanım. Örnek.
+
+* **Input Sistemi**: Tanım. Legacy vs Enhanced Input. Karşılaştırma.
+* **Enhanced Input (UE5)**:
+* **Input Action (IA)**: Tanım. Value Type (Digital/Bool, Axis1D, Axis2D, Axis3D). Asset Oluşturma. Örnek.
+* **Input Mapping Context (IMC)**: Tanım. Tuş Ataması. Modifiers (Deadzone, Negate, Swizzle) ve Triggers. Örnek.
+* **BindAction() / IA Event Node'ları**: Tanım. `ETriggerEvent` (Started, Triggered, Completed, Canceled). Örnek.
+* **AddMappingContext()**: Tanım. Oyuncu/Context bazlı yükleme (Yürüme IMC vs Araç/Menü IMC). Örnek.
+* **Legacy Input** *(Ek Bilgi)*:
+* **Axis Mapping**: Tanım. Örnek.
+* **Action Mapping**: Tanım. Örnek.
+* **BindAxis() ve BindAction()**: Tanım. Örnek.
+* **Mouse Input**: `GetMousePosition`, `SetShowMouseCursor`, Input Mode (`GameOnly`, `UIOnly`, `GameAndUI`). Örnek.
+* **Gamepad Desteği**: Deadzone, Stick/Trigger ayarları, Force Feedback. Örnek.
 
 ---
 
 ### Unreal Engine : Collision ve Physics
-- **Collision Nedir?**: Tanım. Kullanım Senaryoları.
-- **Collision Channel ve Response**: Tanım. `ECC_WorldStatic`, `ECC_Pawn`. Tablo Halinde.
-- **Collision Preset**: Tanım. `BlockAll`, `OverlapAll`. Örnek.
-- **OnComponentHit**: Tanım. Çarpışma Olayı. Örnek.
-- **OnComponentBeginOverlap**: Tanım. Geçiş Olayı. Örnek.
-- **Line Trace (Raycast)**:
-  - **LineTraceSingleByChannel**: Tanım. Parametreler. Örnek.
-  - **LineTraceMultiByChannel**: Tanım. Örnek.
-  - **FHitResult**: Tanım. İçeriği. Örnek.
-- **Sphere ve Box Trace**: Tanım. Örnek.
-- **Physics Simulation**: `SetSimulatePhysics()`. Kütle. Sürtünme. Örnek.
-- **Impulse ve Force**: `AddImpulse()`. `AddForce()`. Örnek.
-- **PhysicsConstraint**: Tanım. Eklem Simülasyonu. Örnek.
+
+* **Collision Nedir?**: Tanım. Kullanım Senaryoları (Mermi, Tetik Bölgesi, Duvar).
+* **Collision Channel ve Response**: Tanım. `ECC_WorldStatic`, `ECC_Pawn`, Custom Object/Trace Channels. Tablo Halinde.
+* **Collision Preset**: Tanım. `BlockAll`, `OverlapAll`, `NoCollision`, `Ragdoll`. Örnek.
+* **OnComponentHit**: Tanım. Çarpışma Olayı (Blocking Hit, `Hit Normal`, `Impulse`). Örnek.
+* **OnComponentBeginOverlap**: Tanım. Geçiş Olayı (Trigger Zone, Loot toplama). Örnek.
+* **Line Trace (Raycast)**:
+* **LineTraceSingleByChannel**: Tanım. Parametreler (`Start`, `End`, `TraceChannel`, `ActorsToIgnore`). Örnek.
+* **LineTraceMultiByChannel**: Tanım. Parametreler. Örnek.
+* **FHitResult / Break Hit Result**: Tanım. İçeriği (`BlockingHit`, `Location`, `Normal`, `HitActor`, `BoneName`). Örnek.
+* **Sphere ve Box Trace**: Tanım. Yakın dövüş/alan tarama senaryoları. Örnek.
+* **Physics Simulation**: `SetSimulatePhysics()`. Kütle, Sürtünme (Physical Material), Linear/Angular Damping. Örnek.
+* **Impulse ve Force**: `AddImpulse()`. `AddForce()`. Patlama/itme farkları. Örnek.
+* **PhysicsConstraint**: Tanım. Eklem Simülasyonu (Sarkaç, kapı menteşesi, halat). Örnek.
 
 ---
 
 ### Unreal Engine : Animasyon
-- **Animasyon Sistemi**: Tanım. Genel Bakış.
-- **Animation Blueprint (ABP)**: Tanım. Event Graph. AnimGraph. Örnek.
-- **AnimInstance**: Tanım. C++ ile Bağlantı. Örnek.
-- **State Machine**: Tanım. State ve Transition. Örnek.
-- **Blend Space**: Tanım. 1D ve 2D. Hareket Geçişleri. Örnek.
-- **Montage**: Tanım. Kullanım Senaryoları. `PlayAnimMontage()`. Örnek.
-- **Skeleton ve Skeletal Mesh**: Tanım. İlişkisi. Örnek.
-- **IK (Inverse Kinematics)**: Tanım. Control Rig ile Kullanım. Örnek.
-- **Root Motion**: Tanım. Etkinleştirme. Örnek.
-- **Notify**: Tanım. Animasyon Olayı. C++ ile Bağlama. Örnek.
+
+* **Animasyon Sistemi**: Tanım. Genel Bakış.
+* **Animation Blueprint (ABP)**: Tanım. Event Graph (değişken okuma) ve AnimGraph (poz üretme). Örnek.
+* **AnimInstance**: Tanım. Blueprint/C++ ile Bağlantı (`NativeUpdateAnimation`, `TryGetPawnOwner`). Örnek.
+* **State Machine**: Tanım. State ve Transition Kuralları (Idle, Walk, Jump, Fall, Land). Örnek.
+* **Blend Space**: Tanım. 1D (Speed) ve 2D (Speed/Direction/Strafe). Hareket Geçişleri. Örnek.
+* **Montage**: Tanım. Kullanım Senaryoları (Saldırı kombosu, reload, hit reaction). `PlayAnimMontage()`. Örnek.
+* **Skeleton ve Skeletal Mesh**: Tanım. İlişkisi. Retargeting / IK Rig temelleri. Örnek.
+* **IK (Inverse Kinematics)**: Tanım. Control Rig ve Full Body IK ile Kullanım (Ayak zemine basma, el silah tutma). Örnek.
+* **Root Motion**: Tanım. Etkinleştirme (Animasyonun kapsülü taşıması). Örnek.
+* **Notify**: Tanım. Animasyon Olayı (`AnimNotify`, `AnimNotifyState`). Blueprint/C++ ile Bağlama (Hitbox aç/kapa, ayak sesi). Örnek.
 
 ---
 
 ### Unreal Engine : Yapay Zeka (AI)
-- **UE AI Sistemi**: Tanım. Genel Bakış. Kullanım Senaryoları.
-- **NavMesh (Navigation Mesh)**: Tanım. `RecastNavMesh`. Oluşturma. Örnek.
-- **AIController ile Hareket**: `MoveToLocation()`. `MoveToActor()`. Örnek.
-- **Behavior Tree**: Tanım. Yapısı. Kullanım.
-  - **Task**: Tanım. `ExecuteTask()`. Örnek.
-  - **Decorator**: Tanım. Koşul Kontrolü. Örnek.
-  - **Service**: Tanım. Periyodik Güncelleme. Örnek.
-- **Blackboard**: Tanım. AI Veri Deposu. Key Tipleri. Örnek.
-- **EQS (Environment Query System)**: Tanım. Çevresel Sorgulama. Örnek.
-- **Perception System**: Tanım. `UAISenseConfig_Sight`. `UAISenseConfig_Hearing`. Örnek.
+
+* **UE AI Sistemi**: Tanım. Genel Bakış. Kullanım Senaryoları (Devriye, Takip, Saldırı, Gizlilik).
+* **NavMesh (Navigation Mesh)**: Tanım. `RecastNavMesh`. Oluşturma (`NavMeshBoundsVolume`, `P` kısayolu). Örnek.
+* **AIController ile Hareket**: `MoveToLocation()`. `MoveToActor()`. Acceptance Radius. Örnek.
+* **Behavior Tree**: Tanım. Yapısı (Selector, Sequence, Simple Parallel). Kullanım.
+* **Task**: Tanım. `ExecuteTask()` / `ReceiveExecuteAI`. Örnek.
+* **Decorator**: Tanım. Koşul Kontrolü (Blackboard Based Condition, Cooldown). Örnek.
+* **Service**: Tanım. Periyodik Güncelleme (Hedef mesafesi, Line of Sight). Örnek.
+* **Blackboard**: Tanım. AI Veri Deposu. Key Tipleri (Object, Vector, Bool, Float, Enum). Örnek.
+* **EQS (Environment Query System)**: Tanım. Çevresel Sorgulama (Siper bulma, flank pozisyonu). Örnek.
+* **Perception System**: Tanım. `AIPerceptionComponent`. `UAISenseConfig_Sight`. `UAISenseConfig_Hearing`. Örnek.
 
 ---
 
 ### Unreal Engine : Materyaller ve Shaderlar
-- **Material Sistemi**: Tanım. Material Editor. Genel Bakış.
-- **Material Expression Nodes**: Tanım. Temel Node'lar. Örnek.
-- **Material Instance**: Tanım. Dynamic Material Instance. Örnek.
-- **Texture**: Tanım. Import. UV Mapping. Örnek.
-- **PBR (Physically Based Rendering)**: Tanım. Base Color. Metallic. Roughness. Normal. Örnek.
-- **Material Parameter Collection**: Tanım. Global Parametre. Örnek.
-- **C++ ile Material Değiştirme**: `SetMaterial()`. `CreateDynamicMaterialInstance()`. Örnek.
-- **Post Process Material**: Tanım. Ekran Efektleri. Örnek.
+
+* **Material Sistemi**: Tanım. Material Editor. Genel Bakış.
+* **Material Expression Nodes**: Tanım. Temel Node'lar (`TextureSample`, `Lerp`, `Multiply`, `Fresnel`, `Panner`). Örnek.
+* **Material Instance**: Tanım. Constant Material Instance vs Dynamic Material Instance (Runtime renk/emissive/dissolve). Örnek.
+* **Texture**: Tanım. Import. UV Mapping. Packing (ORM: Occlusion, Roughness, Metallic). Örnek.
+* **PBR (Physically Based Rendering)**: Tanım. Base Color. Metallic. Roughness. Normal. Örnek.
+* **Material Parameter Collection**: Tanım. Global Parametre (Yağmur ıslaklığı, gece/gündüz). Örnek.
+* **C++ / Blueprint ile Material Değiştirme**: `SetMaterial()`. `CreateDynamicMaterialInstance()`. Örnek.
+* **Post Process Material**: Tanım. Ekran Efektleri (Outline, Damage Vignette, Thermal Vision). Örnek.
+
+---
+
+### Unreal Engine : Görsel Efektler (Niagara) *(Ek Bilgi)*
+
+* **Niagara Sistemi**: Tanım. Cascade'den Farkları. Oyun içi kullanım senaryoları.
+* **Emitter ve System**: Tanım. Spawn, Initialize, Update, Render aşamaları. Örnek.
+* **Blueprint ile Tetikleme**: `SpawnSystemAtLocation`, `SpawnSystemAttached`. Parameter binding. Örnek.
 
 ---
 
 ### Unreal Engine : UI (UMG - Unreal Motion Graphics)
-- **UMG Nedir?**: Tanım. Widget Blueprint. Kullanım Senaryoları.
-- **Widget Blueprint Oluşturma**: Tanım. Designer ve Graph. Örnek.
-- **Temel UI Widget'ları**: `Text`, `Button`, `Image`, `ProgressBar`, `ScrollBox`. Örnek.
-  > Her Widget'ın Temel Metodları
-- **Anchor ve Alignment**: Tanım. Responsive UI. Örnek.
-- **UUserWidget**: Tanım. C++ ile Widget Yazma. Örnek.
-- **UPROPERTY ile Widget Bağlama**: `BindWidget`. Tanım. Örnek.
-- **Widget Oluşturma ve Gösterme**: `CreateWidget()`. `AddToViewport()`. Örnek.
-- **Widget'ı Kaldırma**: `RemoveFromParent()`. Örnek.
-- **Data Binding**: Tanım. `Bind` Fonksiyonları. Örnek.
-- **HUD Sınıfı**: Tanım. `AHUD`. `DrawHUD()`. Örnek.
-- **Animasyon**: UMG Animasyonu. C++ ile Tetikleme. Örnek.
+
+* **UMG Nedir?**: Tanım. Widget Blueprint. Kullanım Senaryoları (HUD, Menü, Envanter, Diyalog).
+* **Widget Blueprint Oluşturma**: Tanım. Designer ve Graph. Örnek.
+* **Temel UI Widget'ları**: `Text`, `Button`, `Image`, `ProgressBar`, `ScrollBox`, `Border`, `Canvas Panel` vs `Overlay`/`Vertical Box`. Örnek.
+> Her Widget'ın Temel Metodları (`SetText`, `SetPercent`, `SetVisibility`, `OnClicked`)
+
+
+* **Anchor ve Alignment**: Tanım. Responsive UI (Farklı çözünürlük ve en-boy oranları). Örnek.
+* **CommonUI *(Ek Bilgi)***: Tanım. Gamepad/Klavye/Platform odaklı menü ve input routing altyapısı. Örnek.
+* **UUserWidget**: Tanım. Blueprint/C++ ile Widget Yazma. Örnek.
+* **UPROPERTY ile Widget Bağlama**: `BindWidget`, `BindWidgetOptional`. Tanım. Örnek.
+* **Widget Oluşturma ve Gösterme**: `CreateWidget()`. `AddToViewport()`. Z-Order yönetimi. Örnek.
+* **Widget'ı Kaldırma**: `RemoveFromParent()`. Örnek.
+* **Data Binding**: Tanım. `Bind` Fonksiyonları ve Event tabanlı güncelleme (performans farkı). Örnek.
+* **HUD Sınıfı**: Tanım. `AHUD`. `DrawHUD()` ve debug çizimleri. Örnek.
+* **Animasyon**: UMG Animasyonu (`PlayAnimation`). Blueprint/C++ ile Tetikleme. Örnek.
 
 ---
 
 ### Unreal Engine : Ses (Audio)
-- **UE Audio Sistemi**: Tanım. Genel Bakış.
-- **Sound Wave**: Tanım. Import. Örnek.
-- **Sound Cue**: Tanım. Node Tabanlı Ses Tasarımı. Örnek.
-- **Sound Attenuation**: Tanım. Mesafeye Göre Ses. Örnek.
-- **UAudioComponent**: Tanım. Örnek.
-- **PlaySound2D ve PlaySoundAtLocation**: Tanım. Farkları. Örnek.
-- **MetaSound** *(UE5)*: Tanım. Prosedürel Ses. Örnek.
-- **C++ ile Ses Kontrolü**: `UGameplayStatics::PlaySound2D`. Örnek.
+
+* **UE Audio Sistemi**: Tanım. Genel Bakış. Sound Class ve Mix mantığı.
+* **Sound Wave**: Tanım. Import. Compression ayarları. Örnek.
+* **Sound Cue**: Tanım. Node Tabanlı Ses Tasarımı (Random, Modulator, Mixer). Örnek.
+* **Sound Attenuation**: Tanım. Mesafeye Göre Ses (Falloff, Spatialization, Occlusion). Örnek.
+* **UAudioComponent**: Tanım. Örnek.
+* **PlaySound2D ve PlaySoundAtLocation**: Tanım. Farkları. Örnek.
+* **MetaSound** *(UE5)*: Tanım. Prosedürel Ses (Adım sesi varyasyonu, silah katmanlama, dinamik pitch). Örnek.
+* **Blueprint / C++ ile Ses Kontrolü**: `UGameplayStatics::PlaySound2D`, `PlaySoundAtLocation`. Örnek.
 
 ---
 
 ### Unreal Engine : Seviye ve Dünya Yönetimi
-- **Level Nedir?**: Tanım. Persistent Level. Sub-Level. Örnek.
-- **World Composition**: Tanım. Büyük Dünyalar. Örnek.
-- **Level Streaming**: Tanım. `LoadStreamLevel`. `UnloadStreamLevel`. Örnek.
-- **World Settings**: Tanım. GameMode Override. Yerçekimi. Örnek.
-- **Actor'ü Levelden Yükleme**: `SpawnActor`. Blueprint Referansı. Örnek.
-- **Persistent ve Geçici Veriler**: Tanım. Kullanım Senaryoları.
-- **Level Geçişi**: `OpenLevel()`. `UGameplayStatics::OpenLevel`. Örnek.
+
+* **Level Nedir?**: Tanım. Persistent Level. Sub-Level. Örnek.
+* **World Partition *(UE5)***: Tanım. Grid tabanlı açık dünya yönetimi, Data Layers, HLOD. Örnek.
+* **World Composition**: Tanım. Büyük Dünyalar (Eski iş akışı ve kullanım notları). Örnek.
+* **Level Streaming**: Tanım. `LoadStreamLevel`. `UnloadStreamLevel`. Örnek.
+* **World Settings**: Tanım. GameMode Override. Yerçekimi. Kill Z. Örnek.
+* **Actor'ü Levelden Yükleme**: `SpawnActor`. Blueprint Referansı / Soft Reference. Örnek.
+* **Persistent ve Geçici Veriler**: Tanım. GameInstance vs GameMode vs Level Blueprint. Kullanım Senaryoları.
+* **Level Geçişi**: `OpenLevel()`. `UGameplayStatics::OpenLevel`. Seamless travel notları. Örnek.
 
 ---
 
 ### Unreal Engine : Veri Yönetimi ve Save Sistemi
-- **SaveGame Nedir?**: Tanım. Kullanım Senaryoları.
-- **USaveGame**: Tanım. Türetme. UPROPERTY ile Veri Saklama. Örnek.
-- **SaveGameToSlot()**: Tanım. Örnek.
-- **LoadGameFromSlot()**: Tanım. Örnek.
-- **DoesSaveGameExist()**: Tanım. Örnek.
-- **DataTable**: Tanım. CSV/JSON'dan Veri Yükleme. C++ ile Erişim. Örnek.
-- **Data Asset**: Tanım. `UPrimaryDataAsset`. Örnek.
-- **Config Dosyaları**: `GConfig`. `.ini` Dosyası Okuma/Yazma. Örnek.
+
+* **SaveGame Nedir?**: Tanım. Kullanım Senaryoları (Ayarlar, İlerleme, Checkpoint).
+* **USaveGame**: Tanım. Türetme. UPROPERTY ile Veri Saklama. Örnek.
+* **SaveGameToSlot()**: Tanım. Async kaydetme ile donma önleme. Örnek.
+* **LoadGameFromSlot()**: Tanım. Örnek.
+* **DoesSaveGameExist()**: Tanım. Örnek.
+* **DataTable**: Tanım. CSV/JSON'dan Veri Yükleme (Silah, Item, Diyalog tabloları). Blueprint/C++ ile Erişim. Örnek.
+* **Data Asset**: Tanım. `UPrimaryDataAsset`. Asset Manager ve Soft Reference kullanımı. Örnek.
+* **Config Dosyaları**: `GConfig`. `.ini` Dosyası Okuma/Yazma. Örnek.
 
 ---
 
 ### Unreal Engine : Çoğaltma ve Ağ (Replication & Networking)
-- **UE Ağ Mimarisi**: Tanım. Server-Client Modeli. Genel Bakış.
-- **Replication Nedir?**: Tanım. `bReplicates`. Örnek.
-- **UPROPERTY Replication**: `Replicated`. `ReplicatedUsing`. Örnek.
-- **GetLifetimeReplicatedProps()**: Tanım. `DOREPLIFETIME`. Örnek.
-- **RPC (Remote Procedure Call)**:
-  - **Server RPC**: `UFUNCTION(Server, Reliable)`. Örnek.
-  - **Client RPC**: `UFUNCTION(Client, Reliable)`. Örnek.
-  - **Multicast RPC**: `UFUNCTION(NetMulticast, Unreliable)`. Örnek.
-- **HasAuthority()**: Tanım. Server/Client Kontrolü. Örnek.
-- **OnRep Fonksiyonları**: Tanım. Değişken Değişince Tetikleme. Örnek.
-- **GameState ve PlayerState Replication**: Tanım. Örnek.
-- **Listen Server vs Dedicated Server**: Farkları. Tablo Halinde.
+
+* **UE Ağ Mimarisi**: Tanım. Server-Client Modeli. Network Relevancy ve Priority. Genel Bakış.
+* **Replication Nedir?**: Tanım. `bReplicates`. Actor ve Component replikasyonu. Örnek.
+* **UPROPERTY Replication**: `Replicated`. `ReplicatedUsing`. Örnek.
+* **GetLifetimeReplicatedProps()**: Tanım. `DOREPLIFETIME` ve `DOREPLIFETIME_CONDITION`. Örnek.
+* **RPC (Remote Procedure Call)**:
+* **Server RPC**: `Run on Server` / `UFUNCTION(Server, Reliable)`. Örnek.
+* **Client RPC**: `Run on Owning Client` / `UFUNCTION(Client, Reliable)`. Örnek.
+* **Multicast RPC**: `Multicast` / `UFUNCTION(NetMulticast, Unreliable)`. Örnek.
+* **HasAuthority() / Switch Has Authority**: Tanım. Server/Client Kontrolü. Örnek.
+* **OnRep Fonksiyonları**: Tanım. Değişken Değişince Tetikleme (Can barı, kozmetik efekt). Örnek.
+* **GameState ve PlayerState Replication**: Tanım. Örnek.
+* **Listen Server vs Dedicated Server**: Farkları. Tablo Halinde.
 
 ---
 
 ### Unreal Engine : Performans ve Optimizasyon
-- **Profiling Araçları**: Tanım. `stat fps`. `stat unit`. Örnek.
-- **Unreal Insights**: Tanım. Kullanım. Örnek.
-- **GPU Profiler**: Tanım. Örnek.
-- **LOD (Level of Detail)**: Tanım. Static Mesh LOD. Skeletal Mesh LOD. Örnek.
-- **Culling**: Tanım. Frustum Culling. Occlusion Culling. Distance Culling. Örnek.
-- **Tick Optimizasyonu**: `PrimaryActorTick.bCanEverTick`. `SetActorTickInterval`. Örnek.
-- **Object Pooling**: Tanım. Kullanım Senaryoları. Örnek.
-- **Instanced Static Mesh**: Tanım. `UInstancedStaticMeshComponent`. Örnek.
-- **Nanite** *(UE5)*: Tanım. Virtualized Geometry. Kullanım. Örnek.
-- **Lumen** *(UE5)*: Tanım. Global Illumination. Performans Ayarları. Örnek.
-- **Memory Profiler**: Tanım. Bellek Sızıntısı Tespiti. Örnek.
+
+* **Profiling Araçları**: Tanım. `stat fps`. `stat unit`. `stat slate`. `stat game`. Örnek.
+* **Unreal Insights**: Tanım. Trace toplama ve CPU/Frame analizi. Örnek.
+* **GPU Profiler**: Tanım. `ProfileGPU` (`Ctrl+Shift+,`). Örnek.
+* **LOD (Level of Detail)**: Tanım. Static Mesh LOD. Skeletal Mesh LOD. Örnek.
+* **Culling**: Tanım. Frustum Culling. Occlusion Culling. Distance Culling. Örnek.
+* **Tick Optimizasyonu**: `PrimaryActorTick.bCanEverTick`. `SetActorTickInterval`. Timer/Timeline alternatifi. Örnek.
+* **Blueprint Optimizasyonu**: Tick'ten kaçınma, gereksiz Cast azaltma, Blueprint Nativization/C++'a taşıma kriterleri. Örnek.
+* **Object Pooling**: Tanım. Kullanım Senaryoları (Mermi, hasar yazısı, efekt). Örnek.
+* **Instanced Static Mesh**: Tanım. `UInstancedStaticMeshComponent` ve `HierarchicalInstancedStaticMesh`. Örnek.
+* **Nanite** *(UE5)*: Tanım. Virtualized Geometry. Kullanım ve kısıtlar (Masked/Translucent/Skeletal istisnaları). Örnek.
+* **Lumen** *(UE5)*: Tanım. Global Illumination. Performans Ayarları (Hardware vs Software Ray Tracing). Örnek.
+* **Memory Profiler**: Tanım. Bellek Sızıntısı Tespiti, Texture Streaming Pool analizi. Örnek.
 
 ---
 
 ### Unreal Engine : Paketleme ve Dağıtım
-- **Build Konfigürasyonları**: Development. Shipping. Debug. Tablo Halinde.
-- **Platform Seçimi**: Windows. Linux. Android. iOS. Konsol. Örnek.
-- **Packaging Settings**: Tanım. Project Settings. Örnek.
-- **Cook İşlemi**: Tanım. Asset Dönüştürme. Örnek.
-- **Windows'a Paketleme**: Adım Adım. Örnek.
-- **Android'e Paketleme**: SDK Kurulumu. APK/AAB. Örnek.
-- **Otomasyon**: `RunUAT.bat`. Build Pipeline. Örnek.
+
+* **Build Konfigürasyonları**: Development. Shipping. Debug. Tablo Halinde.
+* **Platform Seçimi**: Windows. Linux. Android. iOS. Konsol. Örnek.
+* **Packaging Settings**: Tanım. Project Settings (Maps & Modes, List of maps to include in a packaged build). Örnek.
+* **Cook İşlemi**: Tanım. Asset Dönüştürme ve kullanılmayan içerik ayıklama. Örnek.
+* **Windows'a Paketleme**: Adım Adım. Örnek.
+* **Android'e Paketleme**: SDK/NDK Kurulumu. APK/AAB. Örnek.
+* **Otomasyon**: `RunUAT.bat`. Build Pipeline. Örnek.
 
 ---
 
